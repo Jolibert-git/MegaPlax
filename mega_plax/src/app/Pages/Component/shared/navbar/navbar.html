@@ -1,0 +1,22 @@
+<header class="navbar">
+  <div class="navbar__title">
+    <h1>{{ title }}</h1>
+  </div>
+
+  <nav class="navbar__menu" aria-label="Navegación principal">
+    <ul>
+      @for (option of options; track option.route) {
+        <li>
+          <a
+            [routerLink]="option.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: option.exact ?? false }"
+            class="navbar__link"
+          >
+            {{ option.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>

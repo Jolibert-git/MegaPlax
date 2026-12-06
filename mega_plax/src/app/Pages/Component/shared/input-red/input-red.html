@@ -1,0 +1,45 @@
+<div class="field" [class.field--error]="error" [class.field--disabled]="disabled">
+  @if (label) {
+    <label class="field__label" [for]="id">
+      {{ label }}
+      @if (required) {
+        <span class="field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="field__container">
+    <input
+      class="field__input"
+      [id]="id"
+      [type]="currentType"
+      [value]="value"
+      [placeholder]="placeholder"
+      [disabled]="disabled"
+      [required]="required"
+      [attr.aria-invalid]="error ? 'true' : null"
+      [attr.aria-describedby]="error || hint ? id + '-message' : null"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+    />
+
+    @if (type === 'password') {
+      <button
+        type="button"
+        class="field__toggle"
+        [disabled]="disabled"
+        (click)="togglePassword()"
+      >
+        {{ showPassword ? 'Ocultar' : 'Mostrar' }}
+      </button>
+    }
+  </div>
+
+  @if (error) {
+    <p class="field__message field__message--error" [id]="id + '-message'" role="alert">
+      {{ error }}
+    </p>
+  } @else if (hint) {
+    <p class="field__message" [id]="id + '-message'">{{ hint }}</p>
+  }
+</div>

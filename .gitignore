@@ -1,0 +1,31 @@
+
+# ==========================
+# VISUAL STUDIO / .NET
+# ==========================
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# ==========================
+# ANGULAR / NODE
+# ==========================
+**/node_modules/
+**/dist/
+**/.angular/
+
+# ==========================
+# ARCHIVOS TEMPORALES
+# ==========================
+*.log
+*.cache
+.DS_Store
+Thumbs.db
+
+# ==========================
+# VARIABLES DE ENTORNO
+# ==========================
+.env
+.env.*
+!.env.example

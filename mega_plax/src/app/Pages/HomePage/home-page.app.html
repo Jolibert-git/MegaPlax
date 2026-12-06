@@ -1,0 +1,89 @@
+<section class="page">
+
+  <div class="card">
+
+    <header class="card__header">
+
+
+      <div>
+        <h2 class="card__title">Producción diaria</h2>
+        <p class="card__subtitle">Últimos 5 días</p>
+      </div>
+      
+      <!--
+      <app-button-red variant="secondary" size="sm" (clicked)="simulateData()">
+        Simular datos
+      </app-button-red>
+
+       -->
+
+    </header>
+
+    <div class="summary">
+
+      <div class="summary__item">
+        <span class="summary__label">Total</span>
+        <span class="summary__value">{{ total() | number }}</span>
+      </div>
+
+      <div class="summary__item">
+        <span class="summary__label">Promedio diario</span>
+        <span class="summary__value">{{ average() | number }}</span>
+      </div>
+
+      <div class="summary__item">
+        <span class="summary__label">Mejor día</span>
+        <span class="summary__value">{{ bestDay().units | number }}</span>
+      </div>
+
+    </div>
+
+    <div class="chart" role="img" aria-label="Gráfico de barras de producción de los últimos 5 días">
+
+      <div class="chart__area">
+
+        @for (tick of ticks(); track tick.percentage) {
+          <div class="chart__line" [style.bottom.%]="tick.percentage">
+            <span class="chart__tick">{{ tick.value | number }}</span>
+          </div>
+        }
+
+        <div class="chart__bars">
+
+          @for (bar of bars(); track bar.date) {
+
+            <div class="column">
+              <div
+                class="bar"
+                [class.bar--best]="bar.isBest"
+                [style.height.%]="bar.height"
+              >
+                <span class="bar__value">{{ bar.units | number }}</span>
+              </div>
+            </div>
+
+          }
+
+        </div>
+
+      </div>
+
+      <div class="chart__labels">
+
+        @for (bar of bars(); track bar.date) {
+
+          <div class="label">
+            <span class="label__day">{{ bar.day }}</span>
+            <span class="label__date">{{ bar.date }}</span>
+          </div>
+
+        }
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+</section>

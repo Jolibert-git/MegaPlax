@@ -1,0 +1,65 @@
+:host {
+  --primary-red: #e5484d;
+  --white: #ffffff;
+  --text: #3a3a3a;
+  --text-soft: #6b6b6b;
+  --border: #ececec;
+  --background: #f7f7f8;
+
+  display: block;
+  min-height: calc(100vh - 120px);
+  background: var(--background);
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.page {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 640px;
+  padding: 40px 32px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary-red);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.card__title {
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.card__subtitle {
+  margin: 0 0 32px;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* The button host is inline-block by default; this makes it fill the whole cell */
+.menu app-button-red {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+  }
+}

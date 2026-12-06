@@ -1,0 +1,131 @@
+:host {
+  --primary-red: #e5484d;
+  --dark-red: #c93a3f;
+  --soft-red: #fdecec;
+  --error-red: #b42318;
+  --white: #ffffff;
+  --text: #3a3a3a;
+  --text-soft: #6b6b6b;
+  --border: #d4d4d4;
+  --disabled-gray: #f3f3f3;
+  --disabled-text-gray: #9a9a9a;
+
+  display: block;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field__label {
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.field__required {
+  margin-left: 2px;
+  color: var(--primary-red);
+}
+
+.field__container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 14px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.925rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.field__input::placeholder {
+  color: #a8a8a8;
+}
+
+.field__input:hover:not(:disabled) {
+  border-color: #b5b5b5;
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--primary-red);
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.18);
+}
+
+/* Show/hide password button */
+.field__toggle {
+  position: absolute;
+  right: 8px;
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--primary-red);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.field__toggle:hover:not(:disabled) {
+  background: var(--soft-red);
+  color: var(--dark-red);
+}
+
+.field__toggle:focus-visible {
+  outline: 2px solid rgba(229, 72, 77, 0.35);
+}
+
+.field__container:has(.field__toggle) .field__input {
+  padding-right: 80px;
+}
+
+/* Messages */
+.field__message {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+}
+
+.field__message--error {
+  color: var(--error-red);
+  font-weight: 500;
+}
+
+/* Error */
+.field--error .field__input {
+  border-color: var(--error-red);
+  background: #fffafa;
+}
+
+.field--error .field__input:focus {
+  border-color: var(--error-red);
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.18);
+}
+
+/* Disabled */
+.field--disabled .field__input {
+  background: var(--disabled-gray);
+  color: var(--disabled-text-gray);
+  cursor: not-allowed;
+}
+
+.field--disabled .field__toggle {
+  color: var(--disabled-text-gray);
+  cursor: not-allowed;
+}

@@ -1,0 +1,18 @@
+<section class="page">
+  <div class="card">
+    <h2 class="card__title">Anotador</h2>
+    <p class="card__subtitle">Selecciona la operación que deseas registrar</p>
+
+    <div class="menu">
+      @for (option of options; track option.route) {
+        <app-button-red
+          tamano="lg"
+          [fullWidth]="true"
+          (clicked)="open(option)"
+        >
+          {{ option.label }}
+        </app-button-red>
+      }
+    </div>
+  </div>
+</section>
