@@ -8,6 +8,7 @@ namespace Pay.Domain.Contracts
 {
     public interface IUnitOfWork 
     {
+        IWeightBaleRepository _weightBales { get; }
         IOperatorRepository _operators { get; }
         ICuttingMachineRepository _cuttingMachines { get; }
         IProductRepository _products { get; }

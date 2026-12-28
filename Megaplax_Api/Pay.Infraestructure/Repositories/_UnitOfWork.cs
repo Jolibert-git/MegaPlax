@@ -13,6 +13,9 @@ namespace Pay.Infraestructure.Repositories
     {
         public readonly ApplicationDbContext _context;
 
+        public IEmployeeRepository _employees { get; }
+        public IWeightBaleRepository _weightBales { get; }
+
         public IDbContextTransaction? _transaction;
 
         public IOperatorRepository _operators { get;  }
@@ -24,6 +27,8 @@ namespace Pay.Infraestructure.Repositories
 
         public UnitOfWork(
                            ApplicationDbContext context,
+                           IEmployeeRepository employees,
+                           IWeightBaleRepository weightBales,
                            IOperatorRepository operators,
                            ICuttingMachineRepository cuttingMachines,
                            IProductRepository products,
@@ -33,6 +38,8 @@ namespace Pay.Infraestructure.Repositories
                           )
         {
             _context = context;
+            _employees = employees;
+            _weightBales = weightBales;
             _operators = operators;
             _cuttingMachines = cuttingMachines;
             _products = products;

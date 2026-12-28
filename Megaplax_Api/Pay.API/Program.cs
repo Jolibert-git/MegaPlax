@@ -8,11 +8,13 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Pay.API.Middleware;
 using Pay.Application.Contract;
 using Pay.Application.Mapper;
 using Pay.Application.Request.Validator;
 using Pay.Application.Serviceses;
 using Pay.Domain.Contracts;
+using Pay.Domain.Entities;
 using Pay.Infraestructure.Repositories;
 using Pay.Persistnces.Context;
 using System.Text;
@@ -38,6 +40,8 @@ namespace Pay.API
             builder.Services.AddScoped<IMachineProductStandardRepository, MachineProductStandardRepository>();
             builder.Services.AddScoped<IProductionRepository, ProductionRepository>();
             builder.Services.AddScoped<IEfficiencyRepository, EfficiencyRepository>();
+            builder.Services.AddScoped<IWeightBaleRepository, WeightBaleRepository>();
+            builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 
             builder.Services.AddScoped<IOperatorService, OperatorService>();
             builder.Services.AddScoped<ICuttingMachineService, CuttingMachineService>();
@@ -45,6 +49,10 @@ namespace Pay.API
             builder.Services.AddScoped<IMachineProductStandardService, MachineProductStandardService>();
             builder.Services.AddScoped<IProductionService, ProductionService>();
             builder.Services.AddScoped<IEfficiencyService, EfficiencyService>();
+            builder.Services.AddScoped<IWeightBaleService, WeightBaleService>();
+            builder.Services.AddScoped<IEmployeeService, EmployeeService>();
+            builder.Services.AddScoped<IAuthService, AuthService>();
+            builder.Services.AddScoped<IUserService, UserService>();
 
             builder.Services.AddAutoMapper(cfg =>
             {
@@ -114,12 +122,18 @@ namespace Pay.API
                 });
             });
 
-            builder.Services.AddIdentityCore<IdentityUser>()
-               .AddEntityFrameworkStores<ApplicationDbContext>()
-               .AddDefaultTokenProviders();
+            //builder.Services.AddIdentityCore<IdentityUser>()
+            //   .AddEntityFrameworkStores<ApplicationDbContext>()
+            //   .AddDefaultTokenProviders();
 
-            builder.Services.AddScoped<UserManager<IdentityUser>>();
-            builder.Services.AddScoped<SignInManager<IdentityUser>>();
+            builder.Services
+                   .AddIdentityCore<AppUser>()
+                   .AddRoles<IdentityRole<int>>()
+                   .AddEntityFrameworkStores<ApplicationDbContext>()
+                   .AddDefaultTokenProviders();
+
+            builder.Services.AddScoped<UserManager<AppUser>>();
+            builder.Services.AddScoped<SignInManager<AppUser>>();
             builder.Services.AddHttpContextAccessor();
 
 
@@ -142,6 +156,8 @@ namespace Pay.API
             });
 
             var app = builder.Build();
+
+            app.UseMiddleware<ExceptionHandlingMiddleware>();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

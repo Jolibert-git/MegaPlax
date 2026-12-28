@@ -10,9 +10,11 @@ namespace Pay.Domain.Entities
     public class WeightBaleHour : IHasId
     {
         public int WeightBaleId { get; set; }
-        public int HourNumber { get; set; }             // 1..8 o 1..12
+        public int HourNumber { get; set; }             // 1..12
         public decimal Weight { get; set; }
-        public int? BaleNumber { get; set; }            // el "N.º" de la imagen
+        public int? BaleNumber { get; set; }            // el "N.º" del fardo
+
+        public WeightBale WeightBale { get; set; } = null!;       // el "N.º" de la imagen
 
     }
 }

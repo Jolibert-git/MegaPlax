@@ -44,12 +44,13 @@ namespace Pay.Application.Responses
             };
 
 
-        public static ApiResponses<T> Error(string mensager, int statusCode, IDictionary<string, string[]> errors)
+        public static ApiResponses<T> Error(string mensager, int statusCode, IDictionary<string, string[]> errors )
             => new()
             {
                 Success = false,
                 StatusCode = statusCode,
                 Message = mensager,
+                Errors = errors,
             };
     }
 

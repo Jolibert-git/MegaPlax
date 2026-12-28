@@ -9,8 +9,7 @@ using System.Threading.Tasks;
 
 namespace Pay.Persistnces.Condiguration
 {
-    public class CuttingMachineConfiguration
-    : IEntityTypeConfiguration<CuttingMachine>
+    public class CuttingMachineConfiguration: IEntityTypeConfiguration<CuttingMachine>
     {
         public void Configure(
             EntityTypeBuilder<CuttingMachine> builder)

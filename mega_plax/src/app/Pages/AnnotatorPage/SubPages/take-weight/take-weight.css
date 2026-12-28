@@ -24,7 +24,7 @@
 
 .card {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1500px;
   padding: 28px;
   background: var(--white);
   border: 1px solid var(--border-soft);
@@ -70,21 +70,15 @@
   align-items: center;
   gap: 16px;
   padding: 14px 18px;
-  background: var(--white);
   border: 1px solid var(--border-soft);
   border-left: 4px solid var(--primary-red);
   border-radius: 8px;
-  transition: box-shadow 0.2s ease;
-}
-
-.record:hover {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
 }
 
 .record__field {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .record__label,
@@ -105,8 +99,8 @@
 
 .record__actions {
   display: flex;
-  gap: 8px;
   justify-content: flex-end;
+  gap: 8px;
 }
 
 .empty {
@@ -117,7 +111,7 @@
   border-radius: 8px;
 }
 
-/* ============ Form ============ */
+/* ============ Form information ============ */
 .info {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -128,12 +122,32 @@
 .info__item {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   padding: 12px 16px;
   background: var(--soft-red);
   border-radius: 8px;
 }
 
+.status {
+  margin: 0;
+  padding: 32px;
+  color: var(--text-soft);
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.status--error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  color: var(--error-red);
+  background: #fffafa;
+  border-color: #f3c6c2;
+}
+
+/* ============ Inputs ============ */
 .control {
   width: 100%;
   box-sizing: border-box;
@@ -141,7 +155,7 @@
   background: var(--white);
   color: var(--text);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   border: 1.5px solid var(--border);
   border-radius: 6px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -158,7 +172,7 @@
 .control:focus {
   outline: none;
   border-color: var(--primary-red);
-  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.18);
+  box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.15);
 }
 
 .control:disabled {
@@ -171,13 +185,14 @@
 
 .control--id {
   padding: 4px 8px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   border-style: dashed;
   background: #fafafa;
 }
 
-/* Table */
+/* ============ Table ============ */
 .table-scroll {
+  width: 100%;
   overflow-x: auto;
   border: 1px solid var(--border-soft);
   border-radius: 8px;
@@ -191,10 +206,8 @@
 .table-header,
 .line {
   display: grid;
-  /* cutter | code | standard | N hours */
-  grid-template-columns:
-    150px 150px 100px
-    repeat(var(--hours-count, 8), 92px);
+  /* cutter | product code | standard | 12 hours */
+  grid-template-columns: 130px 140px 105px repeat(12, 92px);
   column-gap: 8px;
   padding: 0 12px;
 }
@@ -202,13 +215,14 @@
 .table-header {
   position: sticky;
   top: 0;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  z-index: 5;
+  align-items: center;
+  padding-top: 12px;
+  padding-bottom: 12px;
   background: var(--primary-red);
   color: var(--white);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 
@@ -216,8 +230,13 @@
   text-align: center;
 }
 
+/* One block per cutter */
 .group {
-  border-bottom: 3px solid var(--border-soft);
+  border-bottom: 4px solid var(--border-soft);
+}
+
+.group--saved .line {
+  background: var(--saved-gray);
 }
 
 .line {
@@ -228,67 +247,107 @@
   border-bottom: 1px solid var(--border-soft);
 }
 
-.line--saved {
-  background: var(--saved-gray);
-}
-
 .cell {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
   min-width: 0;
 }
 
+.cutter-code {
+  padding-top: 6px;
+  color: var(--text);
+  font-size: 1rem;
+}
+
 .same-cutter {
-  padding: 8px 0 0 6px;
+  padding-top: 8px;
   color: var(--text-soft);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-style: italic;
 }
 
-.line__error {
+.link-button {
+  align-self: flex-start;
+  padding: 0;
+  color: var(--primary-red);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.link-button:hover {
+  color: #ad2f34;
+}
+
+/* Cutter without production */
+.group--idle {
+  background: #fafafa;
+}
+
+.idle-row {
   position: sticky;
-  left: 12px;
-  grid-column: 1 / -1;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
   width: fit-content;
-  margin: 8px 0 0;
+  padding: 12px 24px 12px 12px;
+}
+
+.idle-row .cutter-code {
+  min-width: 118px;
+  padding-top: 0;
+}
+
+.idle-row__text {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Buttons of each cutter (always visible while scrolling horizontally) */
+.group-footer {
+  position: sticky;
+  left: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 12px;
+  background: #fafafa;
+}
+
+.group-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.group-footer__error {
+  flex-basis: 100%;
+  margin: 0;
   color: var(--error-red);
   font-size: 0.8rem;
   font-weight: 500;
 }
 
-/* Footer of each line: product change + actions (always visible when scrolling) */
-.group__footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-  position: sticky;
-  left: 0;
-  width: fit-content;
-  padding: 8px 12px;
-  background: var(--white);
-  z-index: 2;
-}
-
-.line-actions {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 6px;
-  padding-left: 8px;
-}
-
 .saved-badge {
-  color: var(--text-soft);
-  font-size: 0.72rem;
+  padding: 4px 9px;
+  color: #18794e;
+  font-size: 0.75rem;
   font-weight: 600;
+  background: #e8f5ed;
+  border-radius: 20px;
 }
 
-.add-cutter {
-  margin-top: 16px;
-}
-
+/* ============ Messages and main footer ============ */
 .message {
   margin: 16px 0 0;
   padding: 10px 14px;
@@ -303,6 +362,7 @@
 .footer {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 12px;
   margin-top: 24px;
   padding-top: 20px;
@@ -318,6 +378,10 @@
     flex-direction: column;
   }
 
+  .info {
+    grid-template-columns: 1fr;
+  }
+
   .record {
     grid-template-columns: 1fr 1fr;
   }
@@ -325,9 +389,5 @@
   .record__actions {
     grid-column: 1 / -1;
     justify-content: flex-start;
-  }
-
-  .info {
-    grid-template-columns: 1fr;
   }
 }

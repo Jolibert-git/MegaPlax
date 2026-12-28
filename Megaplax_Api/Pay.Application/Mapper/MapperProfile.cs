@@ -14,6 +14,26 @@ namespace Pay.Application.Mapper
     {
         public MapperProfile()
         {
+            // ============ Employee ============
+            CreateMap<Employee, EmployeeDto>();
+
+            CreateMap<CreateEmployeeRequest, Employee>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.IsActive, o => o.Ignore())
+                .ForMember(d => d.CreatedAt, o => o.Ignore())
+                .ForMember(d => d.User, o => o.Ignore());
+
+            CreateMap<UpdateEmployeeRequest, Employee>()
+                .ForMember(d => d.Id, o => o.Ignore())
+                .ForMember(d => d.IsActive, o => o.Ignore())
+                .ForMember(d => d.CreatedAt, o => o.Ignore())
+                .ForMember(d => d.User, o => o.Ignore());
+
+
+            // ============ WeightBale ============
+            CreateMap<WeightBaleHour, WeightBaleHourDto>();
+            CreateMap<WeightBale, WeightBaleDto>();
+
             // ============ Operator ============
             CreateMap<Operator, OperatorDto>();
 

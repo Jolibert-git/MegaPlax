@@ -162,7 +162,7 @@ export class WeightExcelService {
         });
 
         const row = worksheet.addRow([
-          cutter.name,
+          cutter.code,
           line.code,
           ...measurements,
           average,

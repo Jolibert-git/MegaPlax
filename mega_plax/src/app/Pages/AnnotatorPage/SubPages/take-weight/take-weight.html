@@ -1,6 +1,8 @@
 <section class="page">
   <div class="card">
+
     <header class="heading">
+
       <div>
         <h2 class="heading__title">Tomar Peso</h2>
         <p class="heading__subtitle">
@@ -17,7 +19,7 @@
       @if (view() === 'history') {
         <app-button-red (clicked)="add()">Agregar +</app-button-red>
       } @else {
-        <app-button-red variante="secundario" (clicked)="goBack()">
+        <app-button-red variant="secondary" (clicked)="goBack()">
           Volver al historial
         </app-button-red>
       }
@@ -25,56 +27,49 @@
 
     <!-- ===================== HISTORY ===================== -->
     @if (view() === 'history') {
+      
       <ul class="history">
+        
         @for (record of sortedHistory(); track record.id) {
+
           <li class="record">
+
             <div class="record__field">
               <span class="record__label">Anotador</span>
               <span class="record__value">{{ record.annotator }}</span>
             </div>
+
             <div class="record__field">
               <span class="record__label">Fecha</span>
               <span class="record__value">{{ record.date | date: 'dd/MM/yyyy' }}</span>
             </div>
+
             <div class="record__field">
               <span class="record__label">Turno</span>
               <span class="record__value">{{ record.shift }}</span>
             </div>
 
             <div class="record__actions">
-              <app-button-red
-                variante="secundario"
-                tamano="sm"
-                (clicked)="printRecord(record)"
-              >
+              <app-button-red variant="secondary" size="sm" (clicked)="printRecord(record)">
                 Imprimir
               </app-button-red>
-
-              <app-button-red
-                variante="secundario"
-                tamano="sm"
-                (clicked)="editRecord(record)"
-              >
+              <app-button-red variant="secondary" size="sm" (clicked)="editRecord(record)">
                 Editar
               </app-button-red>
-
-              <app-button-red
-                variante="texto"
-                tamano="sm"
-                (clicked)="deleteRecord(record)"
-              >
+              <app-button-red variant="text" size="sm" (clicked)="deleteRecord(record)">
                 Eliminar
               </app-button-red>
             </div>
+
           </li>
         } @empty {
           <li class="empty">Aún no hay pesos registrados. Usa "Agregar +" para crear el primero.</li>
         }
       </ul>
+
     } @else {
       <!-- ===================== FORM ===================== -->
       <div class="info">
-
         <div class="info__item">
           <span class="info__label">Anotador</span>
           <span class="info__value">{{ formAnnotator() }}</span>
@@ -87,187 +82,174 @@
 
         <label class="info__item">
           <span class="info__label">Turno</span>
-
           <select
             class="control"
-            [(ngModel)]="shift"
-            (ngModelChange)="changeShift($event)"
+            [ngModel]="shift()"
+            (ngModelChange)="onShiftChange($event)"
           >
             @for (s of shifts; track s) {
-              <option [value]="s">{{ s }}</option>
+              <option [value]="s">Turno {{ s }}</option>
             }
           </select>
         </label>
       </div>
 
-      <div class="table-scroll">
+      @if (loading()) {
+        <p class="status">Cargando cortadoras…</p>
+      } @else if (loadError()) {
+        <div class="status status--error" role="alert">
+          <span>{{ loadError() }}</span>
+          <app-button-red variant="secondary" size="sm" (clicked)="retryLoad()">
+            Reintentar
+          </app-button-red>
+        </div>
+      } @else {
+        <div class="table-scroll">
+          <div class="table">
+            <div class="table-header">
+              <span>Cortadora</span>
+              <span>Código producto</span>
+              <span>Estándar</span>
+              @for (h of hours; track h) {
+                <span class="table-header__hour">Hora {{ h }}</span>
+              }
+            </div>
 
-        <div class="table" [style.--hours-count]="hoursCount()">
-
-          <div class="table-header">
-
-            <span>Cortadora</span>
-            <span>Código producto</span>
-            <span>Estándar</span>
-
-            @for (h of hours(); track h) {
-              <span class="table-header__hour">Hora {{ h }}</span>
-            }
-
-          </div>
-
-          @for (c of cutters(); track c.id) {
-
-            <div class="group">
-
-              @for (l of c.lines; track l.id; let first = $first) {
-
-                <div class="line" [class.line--saved]="l.saved">
-
-                  <!-- Cutter -->
-                  <div class="cell">
-                    @if (first) {
-                      <input
-                        class="control"
-                        type="text"
-                        placeholder="Cortadora"
-                        aria-label="Cortadora"
-                        [(ngModel)]="c.name"
-                        [disabled]="l.saved"
-                      />
-
-                    } @else {
-                      <span class="same-cutter">↳ {{ c.name || 'Misma cortadora' }}</span>
-                    }
-
+            @for (c of cutters(); track c.id) {
+              <div class="group" [class.group--saved]="c.saved" [class.group--idle]="c.idle">
+                @if (c.idle) {
+                  <!-- Cutter without production -->
+                  <div class="idle-row">
+                    <strong class="cutter-code">{{ c.code }}</strong>
+                    <span class="idle-row__text">Sin producción</span>
+                    <app-button-red variant="text" size="sm" (clicked)="setIdle(c, false)">
+                      Habilitar
+                    </app-button-red>
                   </div>
+                } @else {
+                  @for (l of c.lines; track l.id; let i = $index) {
+                    <div class="line">
+                      <!-- Cutter / product label -->
+                      <div class="cell">
+                        @if (i === 0) {
+                          <strong class="cutter-code">{{ c.code }}</strong>
+                          @if (!c.saved) {
+                            <button type="button" class="link-button" (click)="setIdle(c, true)">
+                              Sin producción
+                            </button>
+                          }
+                        } @else {
+                          <span class="same-cutter">↳ Producto {{ i + 1 }}</span>
+                          @if (!c.saved) {
+                            <button type="button" class="link-button" (click)="removeLine(c, l)">
+                              Quitar
+                            </button>
+                          }
+                        }
+                      </div>
 
-                  <!-- Code and standard -->
-                  <div class="cell">
+                      <!-- Product code and standard -->
+                      <div class="cell">
+                        <input
+                          class="control"
+                          type="text"
+                          placeholder="Código"
+                          aria-label="Código del producto"
+                          [(ngModel)]="l.code"
+                          [disabled]="c.saved"
+                        />
+                      </div>
 
-                    <input
-                      class="control"
-                      type="text"
-                      placeholder="Código"
-                      aria-label="Código del producto"
-                      [(ngModel)]="l.code"
-                      [disabled]="l.saved"
-                    />
+                      <div class="cell">
+                        <input
+                          class="control"
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          placeholder="Estándar"
+                          aria-label="Estándar"
+                          [(ngModel)]="l.standard"
+                          [disabled]="c.saved"
+                        />
+                      </div>
 
-                  </div>
-
-                  <div class="cell">
-
-                    <input
-                      class="control"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      placeholder="Estándar"
-                      aria-label="Estándar"
-                      [(ngModel)]="l.standard"
-                      [disabled]="l.saved"
-                    />
-
-                  </div>
-
-                  <!-- Hours: weight + identifier (sub-row) -->
-                  @for (m of l.measurements; track $index; let h = $index) {
-                    <div class="cell cell--hour">
-
-                      <input
-                        class="control"
-                        type="number"
-                        min="0"
-                        step="0.01"
-                        placeholder="Peso"
-                        [attr.aria-label]="'Peso hora ' + (h + 1)"
-                        [(ngModel)]="m.weight"
-                        [disabled]="l.saved"
-                      />
-
-                      <input
-                        class="control control--id"
-                        type="text"
-                        placeholder="N.º"
-                        [attr.aria-label]="'Identificador hora ' + (h + 1)"
-                        [(ngModel)]="m.identifier"
-                        [disabled]="l.saved"
-                      />
-
+                      <!-- Hours: weight + identifier (sub-row) -->
+                      @for (m of l.measurements; track $index; let h = $index) {
+                        <div class="cell">
+                          <input
+                            class="control"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="Peso"
+                            [attr.aria-label]="'Peso hora ' + (h + 1)"
+                            [(ngModel)]="m.weight"
+                            [disabled]="c.saved"
+                          />
+                          <input
+                            class="control control--id"
+                            type="text"
+                            placeholder="N.º"
+                            [attr.aria-label]="'Identificador hora ' + (h + 1)"
+                            [(ngModel)]="m.identifier"
+                            [disabled]="c.saved"
+                          />
+                        </div>
+                      }
                     </div>
                   }
 
-                  @if (l.error) {
-                    <p class="line__error" role="alert">{{ l.error }}</p>
-                  }
-
-                </div>
-
-                <div class="group__footer">
-
-                  <app-button-red variante="texto" tamano="sm" (clicked)="addProductChange(c)">
-                    + Cambio de producto
-                  </app-button-red>
-
-                  <div class="line-actions">
+                  <!-- Buttons shared by every line of this cutter -->
+                  <div class="group-footer">
                     <app-button-red
-                      tamano="sm"
-                      [disabled]="l.saved"
-                      (clicked)="saveLine(c, l)"
+                      variant="text"
+                      size="sm"
+                      [disabled]="c.saved"
+                      (clicked)="addProductChange(c)"
                     >
-                      Guardar
+                      + Cambio de producto
                     </app-button-red>
 
-                    <app-button-red
-                      variante="secundario"
-                      tamano="sm"
-                      [disabled]="!l.saved"
-                      (clicked)="editLine(l)"
-                    >
-                      Editar
-                    </app-button-red>
+                    <div class="group-footer__actions">
+                      <app-button-red size="sm" [disabled]="c.saved" (clicked)="saveCutter(c)">
+                        Guardar
+                      </app-button-red>
+                      <app-button-red
+                        variant="secondary"
+                        size="sm"
+                        [disabled]="!c.saved"
+                        (clicked)="editCutter(c)"
+                      >
+                        Editar
+                      </app-button-red>
+                      <app-button-red variant="text" size="sm" (clicked)="clearCutter(c)">
+                        Eliminar
+                      </app-button-red>
 
-                    <app-button-red
-                      variante="texto"
-                      tamano="sm"
-                      (clicked)="deleteLine(c, l)"
-                    >
-                      Eliminar
-                    </app-button-red>
+                      @if (c.saved) {
+                        <span class="saved-badge">✓ Guardado</span>
+                      }
+                    </div>
 
-                    @if (l.saved) {
-                      <span class="saved-badge">✓ Guardado</span>
+                    @if (c.error) {
+                      <p class="group-footer__error" role="alert">{{ c.error }}</p>
                     }
-
                   </div>
-
-                </div>
-              }
-            </div>
-          }
+                }
+              </div>
+            }
+          </div>
         </div>
 
-      </div>
+        @if (generalMessage()) {
+          <p class="message" role="alert">{{ generalMessage() }}</p>
+        }
 
-      <div class="add-cutter">
-
-        <app-button-red variante="secundario" [fullWidth]="true" (clicked)="addCutter()">
-          + Agregar cortadora
-        </app-button-red>
-
-      </div>
-
-      @if (generalMessage()) {
-        <p class="message" role="alert">{{ generalMessage() }}</p>
+        <footer class="footer">
+          <app-button-red variant="secondary" (clicked)="clearAll()">Limpiar todo</app-button-red>
+          <app-button-red (clicked)="saveAll()">Guardar</app-button-red>
+        </footer>
       }
-
-      <footer class="footer">
-
-        <app-button-red variante="secundario" (clicked)="clearAll()">Limpiar todo</app-button-red>
-        <app-button-red (clicked)="saveAll()">Guardar</app-button-red>
-        
-      </footer>
     }
   </div>
 </section>

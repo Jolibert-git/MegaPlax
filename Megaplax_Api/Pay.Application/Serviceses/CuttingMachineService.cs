@@ -37,8 +37,11 @@ namespace Pay.Application.Serviceses
         public async Task<IEnumerable<CuttingMachineDto>> GetAllAsync(bool onlyActive = false, CancellationToken ct = default)
         {
 
-            var list = await _uow._cuttingMachines.GetAllAsync(ct);
-            return _mapper.Map<IEnumerable<CuttingMachineDto>>(list);
+            var list = onlyActive
+               ? await _uow._cuttingMachines.GetAllActiveAsync(ct)
+               : await _uow._cuttingMachines.GetAllAsync(ct);
+
+            return _mapper.Map<IEnumerable<CuttingMachineDto>>(list.OrderBy(m => m.Id));
         }
 
         public async Task<CuttingMachineDto> CreateAsync(CreateCuttingMachineRequest request, CancellationToken ct = default)

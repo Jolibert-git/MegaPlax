@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Pay.Domain.Entities;
 using System;
@@ -10,11 +11,15 @@ using System.Threading.Tasks;
 
 namespace Pay.Persistnces.Context
 {
-    public class ApplicationDbContext: IdentityDbContext
+    public class ApplicationDbContext: IdentityDbContext<AppUser, IdentityRole<int>, int>
     {
         public ApplicationDbContext(DbContextOptions options) : base(options)
         {
         }
+
+        public DbSet<Employee> Employees => Set<Employee>();
+
+
 
         public DbSet<Operator> Operators => Set<Operator>();
 
@@ -29,6 +34,9 @@ namespace Pay.Persistnces.Context
         public DbSet<Production> Productions => Set<Production>();
 
         public DbSet<Efficiency> Efficiencies => Set<Efficiency>();
+
+        public DbSet<WeightBale> WeightBales => Set<WeightBale>();
+        public DbSet<WeightBaleHour> WeightBaleHours => Set<WeightBaleHour>();
 
         protected override void OnModelCreating( ModelBuilder modelBuilder)
         {
